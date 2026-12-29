@@ -1,0 +1,133 @@
+/* 가이드 사이트 추가 컴포넌트 — tokens.css 변수만 사용 */
+h1,h2,h3,.kit-title,.post-title{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.prose :not(pre)>code{word-break:normal}
+
+/* 경로(브레드크럼) */
+.crumbs{margin:0 0 var(--sp-5);font-size:var(--fs-sm);color:var(--text-3)}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0;padding:0}
+.crumbs li+li::before{content:"/";margin-right:var(--sp-2);color:var(--line-strong)}
+.crumbs a{color:var(--text-3);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+
+/* 결론 박스 */
+.tldr{margin:0 0 var(--sp-7);padding:var(--sp-5) var(--sp-6);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.tldr .kicker{margin-bottom:var(--sp-2)}
+.tldr ul{margin:0;padding-left:1.1em}
+.tldr li{margin:var(--sp-1) 0}
+
+/* 목차 */
+.toc{margin:0 0 var(--sp-7);padding:var(--sp-4) var(--sp-5);border-left:3px solid var(--line-strong);font-size:var(--fs-sm)}
+.toc p{margin:0 0 var(--sp-2);font-weight:var(--fw-bold);color:var(--text-2)}
+.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:var(--sp-6)}
+.toc li{margin:2px 0;break-inside:avoid}
+.toc a{color:var(--text-2);text-decoration:none}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+
+/* 따라 하기 단계 */
+.steps{list-style:none;counter-reset:step;margin:0 0 var(--sp-6);padding:0}
+.steps>li{counter-increment:step;position:relative;padding:0 0 var(--sp-5) 52px;margin:0}
+.steps>li::before{content:counter(step);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:var(--r-pill);display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent-strong);font:var(--fw-black) var(--fs-sm)/1 var(--font-mono)}
+.steps>li::after{content:"";position:absolute;left:16px;top:40px;bottom:6px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps h3{margin:2px 0 var(--sp-2)!important;font-size:var(--fs-lg)!important}
+.steps p{margin:0 0 var(--sp-3)}
+
+/* 파일 이름 붙은 코드 블록 */
+.code{margin:0 0 var(--sp-5)}
+.code figcaption{display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) var(--sp-4);background:var(--espresso-950);color:var(--cream-300);
+  border:1px solid var(--espresso-700);border-bottom:0;border-radius:var(--r-lg) var(--r-lg) 0 0;font:var(--fs-xs)/1.6 var(--font-mono)}
+.code figcaption span:last-child{color:var(--cream-500)}
+.code pre{border-radius:0 0 var(--r-lg) var(--r-lg)!important}
+.prose pre .c{color:var(--cream-500)}
+.prose pre .k{color:var(--caramel-400)}
+.prose pre .s{color:var(--mint-300)}
+.prose pre .ok{color:var(--mint-300)}
+
+/* 상태 알약 */
+.st{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:var(--fw-bold);padding:1px 9px;border-radius:var(--r-pill);border:1px solid currentColor;white-space:nowrap;vertical-align:.1em}
+.st.ok{color:var(--ok)} .st.warn{color:var(--warn)} .st.no{color:var(--danger)}
+
+/* 표 */
+.prose table.tbl{display:table}
+@media (max-width:640px){.prose table.tbl{display:block}}
+
+/* FAQ */
+.faq{margin:0 0 var(--sp-6);border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-4) 0;font-weight:var(--fw-bold);font-size:var(--fs-md);line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font:var(--fw-bold) var(--fs-lg)/1 var(--font-mono);color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.faq .a{padding:0 0 var(--sp-4);color:var(--text-2)}
+.faq .a p:last-child{margin-bottom:0}
+
+/* 무료 → 유료 사다리 */
+.ladder{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin:var(--sp-8) 0 var(--sp-6)}
+.rung{display:flex;flex-direction:column;padding:var(--sp-5) var(--sp-6);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl)}
+.rung.paid{border-color:var(--accent);box-shadow:var(--shadow-sm)}
+.rung .kicker{margin-bottom:var(--sp-2)}
+.rung h2{margin:0;font-size:var(--fs-lg);line-height:var(--lh-snug);letter-spacing:var(--tracking-snug)}
+.rung p{margin:var(--sp-2) 0 0;color:var(--text-2);font-size:var(--fs-sm)}
+.rung ul{margin:var(--sp-3) 0 0;padding-left:1.1em;font-size:var(--fs-sm);color:var(--text-2)}
+.rung .actions{margin-top:auto;padding-top:var(--sp-5)}
+.rung .price-tag{font:var(--fw-black) var(--fs-xl)/1 var(--font-sans);color:var(--text);margin-top:var(--sp-3)}
+.rung .price-tag small{font-size:var(--fs-sm);font-weight:var(--fw-regular);color:var(--text-3)}
+
+.updated{font-size:var(--fs-sm);color:var(--text-3)}
+
+/* 허브 */
+.hub-hero{padding:var(--sp-8) 0 var(--sp-6)}
+.hub-hero h1{margin:0;font-size:var(--fs-4xl);line-height:var(--lh-tight);letter-spacing:var(--tracking-tight);font-weight:var(--fw-black)}
+.hub-hero h1 em{font-style:normal;color:var(--accent)}
+.hub-hero p{margin:var(--sp-4) 0 0;font-size:var(--fs-lg);color:var(--text-2);max-width:36em}
+.term{margin-top:var(--sp-6);max-width:560px;background:var(--espresso-900);color:var(--cream-100);border:1px solid var(--espresso-700);border-radius:var(--r-lg);
+  padding:var(--sp-4) var(--sp-5);font:14px/1.7 var(--font-mono);box-shadow:var(--shadow-md);overflow-x:auto;white-space:pre}
+.term .c{color:var(--cream-500)} .term .ok{color:var(--mint-300)} .term .k{color:var(--caramel-400)}
+.guides{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+.guide{display:flex;flex-direction:column;height:100%;padding:var(--sp-5) var(--sp-6);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  text-decoration:none;color:var(--text);box-shadow:var(--shadow-sm);transition:border-color .15s}
+.guide:hover{border-color:var(--accent);color:var(--text)}
+.guide .kicker{margin-bottom:var(--sp-2)}
+.guide b{font-size:var(--fs-lg);line-height:var(--lh-snug);letter-spacing:var(--tracking-snug)}
+.guide span.d{margin-top:var(--sp-2);color:var(--text-2);font-size:var(--fs-sm)}
+.guide span.m{margin-top:auto;padding-top:var(--sp-4);font-size:var(--fs-xs);color:var(--text-3)}
+
+@media (max-width:760px){
+  .toc ol{columns:1}
+  .ladder,.guides{grid-template-columns:1fr}
+  .hub-hero{padding-top:var(--sp-7)}
+  .hub-hero h1{font-size:var(--fs-2xl)}
+  .hub-hero p{font-size:var(--fs-md)}
+  .tldr{padding:var(--sp-4) var(--sp-5)}
+  .steps>li{padding-left:46px}
+}
+@media print{.toc,.ladder,.crumbs{display:none}.faq details{display:block}.prose pre{white-space:pre-wrap}}
+
+/* 모바일: 표를 카드처럼 쌓기 (경로가 글자 단위로 쪼개지지 않게) */
+@media (max-width:640px){
+  .prose table.tbl{display:block;border-top:1px solid var(--line)}
+  .prose table.tbl thead{display:none}
+  .prose table.tbl tbody,.prose table.tbl tr{display:block}
+  .prose table.tbl tr{padding:var(--sp-3) 0;border-bottom:1px solid var(--line)}
+  .prose table.tbl td{display:block;border:0;padding:2px 0;min-width:0}
+  .prose table.tbl td[data-l]::before{content:attr(data-l);display:inline-block;min-width:5.5em;margin-right:var(--sp-2);font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--text-3)}
+  .prose table.tbl td:first-child{font-weight:var(--fw-semibold)}
+}
+
+/* 인라인 코드는 쪼개지 않음 (경로·명령이 글자 단위로 끊기지 않게) */
+.prose :not(pre)>code,.rung code,.tldr code{white-space:nowrap;overflow-wrap:normal}
+.kicker{letter-spacing:.04em}
+.nw{white-space:nowrap}
+.kicker{font-family:var(--font-sans);letter-spacing:.02em}
+@media (max-width:640px){
+  .prose pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:13.5px}
+  .prose pre code{white-space:inherit}
+  .term{white-space:pre-wrap}
+}
+.prose pre code{word-break:keep-all}
+.code figcaption{flex-wrap:wrap;row-gap:0}
+.code figcaption span:first-child{min-width:0;overflow-wrap:anywhere}
+.code figcaption span:last-child{white-space:nowrap;margin-left:auto}
+.kicker{text-transform:none}

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FDF8F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2B1D14" media="(prefers-color-scheme: dark)">
+<title>Claude Code 커스텀 슬래시 커맨드 만들기: 5분 한국어 예제 | 코드한잔</title>
+<meta name="description" content="Claude Code에서 나만의 슬래시 커맨드(/명령)를 만드는 법. .claude/skills와 .claude/commands 차이, 인자 받기($ARGUMENTS), git diff 미리 넣기, 한국어 커밋 명령 예제와 안 보일 때 해결법까지.">
+<link rel="canonical" href="https://myangbodanny.github.io/claude-code-korean-starter-free/claude-code-custom-slash-command/">
+<meta name="author" content="코드한잔">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="코드한잔 · Claude Code 한국어 가이드">
+<meta property="og:title" content="Claude Code 커스텀 슬래시 커맨드 만들기: 5분 한국어 예제">
+<meta property="og:description" content="파일 하나로 /명령을 만들어요. 인자 받기, git diff 미리 넣기, 한국어 커밋 명령까지 따라 하는 예제.">
+<meta property="og:url" content="https://myangbodanny.github.io/claude-code-korean-starter-free/claude-code-custom-slash-command/">
+<meta property="og:image" content="https://myangbodanny.github.io/claude-code-korean-starter-free/assets/og-slash-command.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-29">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/guide.css">
+<script>(function(){try{var t=localStorage.getItem('ch-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"TechArticle","headline":"Claude Code 커스텀 슬래시 커맨드 만들기: 5분 한국어 예제","description":"Claude Code에서 나만의 슬래시 커맨드를 만드는 법. skills와 commands 차이, 인자 받기, git diff 미리 넣기, 한국어 커밋 명령 예제.","inLanguage":"ko-KR","datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://myangbodanny.github.io/claude-code-korean-starter-free/assets/og-slash-command.png","mainEntityOfPage":"https://myangbodanny.github.io/claude-code-korean-starter-free/claude-code-custom-slash-command/","author":{"@type":"Organization","name":"코드한잔","url":"https://github.com/myangbodanny"},"publisher":{"@type":"Organization","name":"코드한잔","logo":{"@type":"ImageObject","url":"https://myangbodanny.github.io/claude-code-korean-starter-free/assets/logo.png"}}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Claude Code 한국어 가이드","item":"https://myangbodanny.github.io/claude-code-korean-starter-free/"},
+{"@type":"ListItem","position":2,"name":"커스텀 슬래시 커맨드 만들기","item":"https://myangbodanny.github.io/claude-code-korean-starter-free/claude-code-custom-slash-command/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":".claude/commands와 .claude/skills 중 어디에 만들어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"새로 만든다면 .claude/skills/<이름>/SKILL.md를 쓰세요. 커스텀 커맨드는 스킬로 합쳐졌고, 기존 .claude/commands/<이름>.md 파일도 계속 동작해요. 스킬은 폴더라서 예시·템플릿 같은 보조 파일을 함께 둘 수 있어요."}},
+{"@type":"Question","name":"만든 슬래시 커맨드가 목록에 안 보여요.","acceptedAnswer":{"@type":"Answer","text":"파일 이름이 정확히 SKILL.md인지, 폴더가 ~/.claude/skills/ 또는 프로젝트의 .claude/skills/ 바로 아래인지 확인하세요. /skills로 목록을 보고, 새 스킬이 안 잡히면 /reload-skills를 실행하세요. 앞부분(frontmatter) 오류는 claude --debug로 확인할 수 있어요."}},
+{"@type":"Question","name":"Claude가 내 커맨드를 마음대로 실행하지 않게 하려면?","acceptedAnswer":{"@type":"Answer","text":"앞부분에 disable-model-invocation: true를 넣으세요. 그러면 /이름으로 직접 부를 때만 실행돼요. 커밋·배포처럼 되돌리기 어려운 작업에 꼭 넣으세요."}},
+{"@type":"Question","name":"커맨드에 인자를 넘기려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"본문에 $ARGUMENTS를 쓰면 /이름 뒤에 입력한 내용 전체가 들어가요. 하나씩 쓰려면 $0, $1(또는 $ARGUMENTS[0])을 쓰고, 공백이 있는 값은 따옴표로 묶어 넘겨요. argument-hint를 넣으면 입력할 때 힌트가 보여요."}},
+{"@type":"Question","name":"개인 커맨드와 프로젝트 커맨드 이름이 같으면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"엔터프라이즈 > 개인 > 프로젝트 순으로 우선해요. 같은 이름의 스킬과 .claude/commands 파일이 있으면 스킬이 실행돼요."}},
+{"@type":"Question","name":"커맨드 설명을 한국어로 써도 Claude가 알아듣나요?","acceptedAnswer":{"@type":"Answer","text":"네. description과 본문 지시를 한국어로 써도 동작해요. Claude는 description을 보고 언제 이 스킬을 쓸지 판단하니, 사용자가 실제로 할 말(예: '커밋 전에 봐줘')을 description에 넣으면 잘 불려요."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../" aria-label="코드한잔 가이드 홈"><span class="brand-mark" aria-hidden="true"></span><span>코드한잔</span></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../">가이드</a>
+      <a href="https://github.com/myangbodanny/claude-code-korean-starter-free">무료 샘플</a>
+      <button class="theme-btn" type="button" id="theme-btn" aria-pressed="false" aria-label="다크 모드로 전환"><span class="i-moon" aria-hidden="true">☾</span><span class="i-sun" aria-hidden="true">☀</span></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<article class="wrap narrow post" aria-labelledby="post-title">
+  <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="../">Claude Code 한국어 가이드</a></li><li aria-current="page">커스텀 슬래시 커맨드</li></ol></nav>
+  <header class="post-head">
+    <ul class="tags" aria-label="태그"><li>slash-command</li><li>skills</li><li>claude-code</li></ul>
+    <h1 id="post-title">Claude Code 커스텀 슬래시 커맨드 만들기: 5분 한국어&nbsp;예제</h1>
+    <p class="lead">매번 같은 부탁을 타이핑하고 있다면 파일 하나로 <code>/명령</code>을 만드세요. 가장 작은 예제부터 git diff를 읽어 한국어로 커밋하는 명령까지 따라 해요.</p>
+    <p class="post-meta"><time datetime="2026-12-29">2026.12.29</time> · 8분 읽기 · 코드한잔 · <span class="nw">2026년 12월 공식 문서 기준</span></p>
+  </header>
+  <div class="prose">
+    <section class="tldr" aria-label="한눈에 보기">
+      <p class="kicker">한눈에 보기</p>
+      <ul>
+        <li><code>~/.claude/skills/<b>이름</b>/SKILL.md</code> 파일 하나면 <code>/이름</code>이 생겨요.</li>
+        <li>예전 방식 <code>.claude/commands/이름.md</code>도 그대로 동작해요. 새로 만들 땐 스킬 폴더를 권해요.</li>
+        <li>되돌리기 어려운 명령은 <code>disable-model-invocation: true</code>로 <strong>직접 부를 때만</strong> 돌게 해요.</li>
+      </ul>
+    </section>
+
+    <nav class="toc" aria-label="목차"><p>목차</p><ol>
+      <li><a href="#which">skills와 commands, 무엇을 쓰나</a></li>
+      <li><a href="#hello">1분 예제: /hello-ko</a></li>
+      <li><a href="#args">인자 받기</a></li>
+      <li><a href="#commit">실전 예제: 한국어 커밋</a></li>
+      <li><a href="#fields">앞부분 항목 정리</a></li>
+      <li><a href="#trouble">안 보일 때</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+    </ol></nav>
+
+    <h2 id="which">skills와 commands, 무엇을 쓰나</h2>
+    <p>커스텀 슬래시 커맨드는 <strong>스킬(skills)로 합쳐졌어요</strong>. 기존 <code>.claude/commands/</code> 파일은 계속 동작하고, 같은 이름이면 스킬이 우선이에요.<sup><a href="#src1">1</a></sup></p>
+    <table class="tbl">
+      <thead><tr><th scope="col"></th><th scope="col">스킬 (권장)</th><th scope="col">커맨드 (예전 방식)</th></tr></thead>
+      <tbody>
+        <tr><td>개인용</td><td data-l="스킬 (권장)"><code>~/.claude/skills/이름/SKILL.md</code></td><td data-l="커맨드 (예전 방식)"><code>~/.claude/commands/이름.md</code></td></tr>
+        <tr><td>프로젝트용</td><td data-l="스킬 (권장)"><code>.claude/skills/이름/SKILL.md</code></td><td data-l="커맨드 (예전 방식)"><code>.claude/commands/이름.md</code></td></tr>
+        <tr><td>보조 파일</td><td data-l="스킬 (권장)"><span class="st ok">✓ 가능</span> 폴더에 함께</td><td data-l="커맨드 (예전 방식)"><span class="st no">✕ 불가</span> 파일 하나</td></tr>
+        <tr><td>Claude가 알아서 사용</td><td data-l="스킬 (권장)"><span class="st ok">✓ 가능</span> 끌 수도 있음</td><td data-l="커맨드 (예전 방식)"><span class="st ok">✓ 가능</span></td></tr>
+      </tbody>
+    </table>
+    <p>그래서 이 글은 스킬 폴더로 만들어요. 아래 예제를 <code>.claude/commands/이름.md</code>에 넣어도 똑같이 동작해요(앞부분의 <code>name</code>만 빼면 돼요).</p>
+
+    <h2 id="hello">1분 예제: <code>/hello-ko</code></h2>
+    <ol class="steps">
+      <li><h3>폴더 만들기</h3>
+<figure class="code"><figcaption><span>터미널</span><span>macOS · Linux · WSL</span></figcaption>
+<pre><code>mkdir -p ~/.claude/skills/hello-ko</code></pre></figure></li>
+      <li><h3>SKILL.md 쓰기</h3>
+<figure class="code"><figcaption><span>~/.claude/skills/hello-ko/SKILL.md</span><span>7줄</span></figcaption>
+<pre><code>---
+<span class="k">description</span>: 지금 폴더의 프로젝트를 한국어 세 줄로 소개한다.
+<span class="k">disable-model-invocation</span>: true
+---
+README와 설정 파일을 읽고 이 프로젝트를 한국어로 세 줄 요약해.
+1줄: 무엇인지 2줄: 어떻게 실행하는지 3줄: 처음 볼 파일</code></pre></figure></li>
+      <li><h3>불러 보기</h3><p>아무 프로젝트에서 <code>claude</code>를 켜고 <code>/hello-ko</code>를 입력해요. 이미 켜져 있어도 스킬 폴더 변경을 감지해 바로 잡혀요. 안 보이면 <code>/reload-skills</code>.<sup><a href="#src1">1</a></sup></p></li>
+    </ol>
+    <p>앞부분의 <code>name</code>을 생략하면 <strong>폴더 이름</strong>이 명령 이름이 돼요. 그래서 폴더 이름은 영문 소문자와 <code>-</code>로 짓는 게 안전해요.</p>
+
+    <h2 id="args">인자 받기</h2>
+    <p><code>/이름</code> 뒤에 쓴 글은 본문의 <code>$ARGUMENTS</code> 자리에 들어가요. 하나씩 나눠 쓰려면 <code>$0</code>, <code>$1</code>을 써요.</p>
+    <figure class="code"><figcaption><span>~/.claude/skills/explain/SKILL.md</span><span>/explain src/auth.ts 초보자</span></figcaption>
+<pre><code>---
+<span class="k">description</span>: 파일 하나를 지정한 수준에 맞춰 한국어로 설명한다.
+<span class="k">argument-hint</span>: <span class="s">"[파일 경로] [초보자|실무자]"</span>
+---
+$0 파일을 $1 눈높이로 설명해.
+한 줄 요약 → 흐름 → 주의할 점 순서로.</code></pre></figure>
+    <ul>
+      <li><code>$0</code>은 첫 번째 값(0부터 셈)이에요. <code>$ARGUMENTS[0]</code>과 같아요.</li>
+      <li>공백이 들어간 값은 <code>/explain "src/my file.ts" 초보자</code>처럼 따옴표로 묶어요.</li>
+      <li>본문에 자리표시가 하나도 없으면 입력한 내용이 끝에 <code>ARGUMENTS: …</code>로 붙어요.<sup><a href="#src1">1</a></sup></li>
+    </ul>
+
+    <h2 id="commit">실전 예제: 한국어 커밋 <code>/commit-lite</code></h2>
+    <p>스테이징된 변경을 읽고 Conventional Commits 형식의 한국어 메시지로 커밋하는 명령이에요. 핵심은 <code>!`명령`</code>이에요. 스킬이 시작되기 <strong>전에</strong> 명령을 실행해 결과를 본문에 끼워 넣어서, Claude가 diff를 조회하느라 왕복하지 않아요.</p>
+    <figure class="code"><figcaption><span>~/.claude/skills/commit-lite/SKILL.md</span><span>무료 샘플에 포함</span></figcaption>
+<pre><code>---
+<span class="k">name</span>: commit-lite
+<span class="k">description</span>: 스테이징된 변경으로 한국어 커밋 메시지를 만들어 커밋한다. /commit-lite 로 직접 부를 때만 사용.
+<span class="k">argument-hint</span>: <span class="s">"[덧붙일 설명(선택)]"</span>
+<span class="k">disable-model-invocation</span>: true
+<span class="k">allowed-tools</span>: Bash(git diff *) Bash(git commit *)
+---
+
+<span class="k">## 스테이징된 변경</span>
+!`git diff --cached || true`
+
+<span class="k">## 사용자가 덧붙인 설명</span>
+$ARGUMENTS
+
+<span class="k">## 지시사항</span>
+1. 스테이징된 변경이 없으면 "`git add`로 올릴 파일을 먼저 골라 주세요"라고 하고 끝낸다.
+2. 비밀 키·토큰·`.env` 내용이 보이면 커밋하지 말고 어느 파일인지 알려 준다.
+3. `&lt;type&gt;: &lt;한국어 요약 50자 이내&gt;` + 왜 바꿨는지 1~2줄로 커밋한다.
+   type: feat 기능 / fix 버그 / refactor 구조 / docs 문서 / test 테스트 / chore 설정
+4. 커밋 해시와 제목을 한 줄로 알려 준다. 푸시는 하지 않는다.</code></pre></figure>
+    <figure class="code"><figcaption><span>실행 결과</span><span>git add 뒤</span></figcaption>
+<pre><code>❯ /commit-lite
+<span class="ok">✓</span> fix: 토큰 만료 시 재로그인
+  - 만료된 토큰으로 API를 부르면 빈 화면이 뜨던 문제
+  a1b2c3d · 푸시는 하지 않음</code></pre></figure>
+    <p>세 가지를 일부러 넣었어요.</p>
+    <ul>
+      <li><strong><code>disable-model-invocation: true</code></strong> — Claude가 "커밋하면 좋겠다"고 판단해 혼자 커밋하지 않아요.</li>
+      <li><strong><code>allowed-tools</code></strong> — 이 스킬이 도는 동안 <code>git diff</code>, <code>git commit</code>만 확인 없이 허용해요. <code>git push</code>는 포함하지 않았어요.</li>
+      <li><strong><code>|| true</code></strong> — <code>!`명령`</code>이 실패하면 스킬 전체가 중단돼요. 실패해도 괜찮은 명령엔 붙여 두세요.<sup><a href="#src1">1</a></sup></li>
+    </ul>
+
+    <h2 id="fields">앞부분(frontmatter) 항목 정리</h2>
+    <p>필수 항목은 없고, <code>description</code>만 넣기를 권해요. 자주 쓰는 것만 추렸어요.<sup><a href="#src1">1</a></sup></p>
+    <table class="tbl">
+      <thead><tr><th scope="col">항목</th><th scope="col">하는 일</th></tr></thead>
+      <tbody>
+        <tr><td><code>description</code></td><td>무엇을, 언제 쓰는지. Claude가 이걸 보고 스킬을 고를지 정해요.</td></tr>
+        <tr><td><code>name</code></td><td>명령 이름. 빼면 폴더 이름.</td></tr>
+        <tr><td><code>argument-hint</code></td><td>입력할 때 보이는 인자 힌트.</td></tr>
+        <tr><td><code>disable-model-invocation</code></td><td><code>true</code>면 직접 부를 때만 실행.</td></tr>
+        <tr><td><code>user-invocable</code></td><td><code>false</code>면 <code>/</code> 메뉴에서 숨김(Claude만 사용).</td></tr>
+        <tr><td><code>allowed-tools</code></td><td>스킬이 도는 동안 확인 없이 쓸 도구.</td></tr>
+        <tr><td><code>model</code></td><td>이 명령을 돌릴 모델.</td></tr>
+        <tr><td><code>context: fork</code></td><td>별도 서브에이전트에서 실행해 대화를 어지럽히지 않음.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="trouble">안 보일 때</h2>
+    <ol>
+      <li><strong>파일 이름</strong>이 정확히 <code>SKILL.md</code>인가요? <code>skill.md</code>는 안 돼요.</li>
+      <li><strong>위치</strong>가 폴더 한 단계 안인가요? 예: <code>~/.claude/skills/이름/SKILL.md</code></li>
+      <li><code>/skills</code>로 목록을 확인하고, 없으면 <code>/reload-skills</code>.</li>
+      <li>앞부분 YAML 오류는 <code>claude --debug</code>로 시작하면 보여요.</li>
+      <li>개인용과 프로젝트용 이름이 같다면 <strong>개인용이 이겨요</strong>(엔터프라이즈 &gt; 개인 &gt; 프로젝트).</li>
+    </ol>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>.claude/commands와 .claude/skills 중 어디에 만들어야 하나요?</summary><div class="a"><p>새로 만든다면 <code>.claude/skills/이름/SKILL.md</code>를 쓰세요. 커스텀 커맨드는 스킬로 합쳐졌고, 기존 <code>.claude/commands/이름.md</code> 파일도 계속 동작해요. 스킬은 폴더라서 예시·템플릿 같은 보조 파일을 함께 둘 수 있어요.</p></div></details>
+      <details><summary>만든 슬래시 커맨드가 목록에 안 보여요.</summary><div class="a"><p>파일 이름이 정확히 <code>SKILL.md</code>인지, 폴더가 <code>~/.claude/skills/</code> 또는 프로젝트의 <code>.claude/skills/</code> 바로 아래인지 확인하세요. <code>/skills</code>로 목록을 보고, 새 스킬이 안 잡히면 <code>/reload-skills</code>를 실행하세요. 앞부분 오류는 <code>claude --debug</code>로 확인할 수 있어요.</p></div></details>
+      <details><summary>Claude가 내 커맨드를 마음대로 실행하지 않게 하려면?</summary><div class="a"><p>앞부분에 <code>disable-model-invocation: true</code>를 넣으세요. 그러면 <code>/이름</code>으로 직접 부를 때만 실행돼요. 커밋·배포처럼 되돌리기 어려운 작업에 꼭 넣으세요.</p></div></details>
+      <details><summary>커맨드에 인자를 넘기려면 어떻게 하나요?</summary><div class="a"><p>본문에 <code>$ARGUMENTS</code>를 쓰면 <code>/이름</code> 뒤에 입력한 내용 전체가 들어가요. 하나씩 쓰려면 <code>$0</code>, <code>$1</code>(또는 <code>$ARGUMENTS[0]</code>)을 쓰고, 공백이 있는 값은 따옴표로 묶어 넘겨요. <code>argument-hint</code>를 넣으면 입력할 때 힌트가 보여요.</p></div></details>
+      <details><summary>개인 커맨드와 프로젝트 커맨드 이름이 같으면 어떻게 되나요?</summary><div class="a"><p>엔터프라이즈 &gt; 개인 &gt; 프로젝트 순으로 우선해요. 같은 이름의 스킬과 <code>.claude/commands</code> 파일이 있으면 스킬이 실행돼요.</p></div></details>
+      <details><summary>커맨드 설명을 한국어로 써도 Claude가 알아듣나요?</summary><div class="a"><p>네. <code>description</code>과 본문 지시를 한국어로 써도 동작해요. Claude는 description을 보고 언제 이 스킬을 쓸지 판단하니, 사용자가 실제로 할 말(예: "커밋 전에 봐줘")을 description에 넣으면 잘 불려요.</p></div></details>
+    </div>
+  </div>
+
+  <section class="ladder" aria-label="다음 단계">
+    <div class="rung">
+      <p class="kicker">무료 · 지금 바로</p>
+      <h2>예제 스킬 3개 받기</h2>
+      <p><code>/commit-lite</code>, <code>/review-lite</code>, <code>/explain-ko</code>와 개인용 CLAUDE.md. 복사 세 줄이면 설치 끝. MIT 라이선스.</p>
+      <div class="actions"><a class="btn ghost" href="https://github.com/myangbodanny/claude-code-korean-starter-free">무료 샘플 저장소</a></div>
+    </div>
+    <div class="rung paid">
+      <p class="kicker">전체 킷 · 코드한잔</p>
+      <h2>팀에서 쓰는 한국어 명령 4종</h2>
+      <ul><li><code>/commit-ko</code> 섞인 변경이면 커밋 나누기 제안</li><li><code>/review-ko</code> 심각도 3단계 리뷰</li><li><code>/pr-ko</code> PR 설명 · <code>/report-html</code> 리포트</li></ul>
+      <p class="price-tag">$22 <small>· 1년 업데이트</small></p>
+      <div class="actions"><a class="btn primary" href="https://codehanjan.gumroad.com/l/claude-code-korean-starter-kit?ref=pages-slash-command" rel="noopener">Gumroad에서 보기</a></div>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="src-title">
+    <h2 id="src-title" style="font-size:var(--fs-lg);margin-top:0">출처</h2>
+    <ol class="small">
+      <li id="src1"><a href="https://code.claude.com/docs/en/skills">Claude Code 공식 문서 — Extend Claude with skills</a> (2026-12-29 확인)</li>
+    </ol>
+    <p class="updated">명령 이름과 동작은 버전에 따라 바뀔 수 있어요. 다르게 보이면 공식 문서를 우선하세요.</p>
+  </section>
+
+  <nav class="pager" aria-label="다른 가이드">
+    <a class="prev" href="../claude-md-writing-examples/"><span>이전 글</span>CLAUDE.md 작성법: 예시 3개</a>
+    <a class="next" href="../"><span>가이드 목록</span>Claude Code 한국어 가이드</a>
+  </nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div class="brand small"><span class="brand-mark" aria-hidden="true"></span><span>코드한잔</span></div>
+    <p>커피 한 잔 시간에 끝내는 개발 환경 세팅 <span class="nw">· <a href="https://github.com/myangbodanny">@myangbodanny</a></span></p>
+    <p class="fine">Anthropic과 관련 없는 개인 작업물이에요. Claude, Claude Code는 Anthropic의 상표입니다.</p>
+  </div>
+</footer>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

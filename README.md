@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="docs/FIRST-10-MINUTES.md"><b>10분 셋업 가이드</b></a> ·
+  <a href="https://myangbodanny.github.io/claude-code-korean-starter-free/"><b>가이드 사이트</b></a> ·
   <a href="#들어-있는-것">들어 있는 것</a> ·
   <a href="#전체-킷과-비교">전체 킷과 비교</a> ·
   <a href="LICENSE">MIT</a>
@@ -34,6 +35,7 @@ cp -R skills/* ~/.claude/skills/
 
 그다음 내 프로젝트에서 `claude`를 켜고 `git add` → `/commit-lite`.
 Windows 명령과 막힐 때 해결법은 [10분 셋업 가이드](docs/FIRST-10-MINUTES.md)에 있어요.
+CLAUDE.md를 직접 고치거나 나만의 명령을 만들고 싶다면 [CLAUDE.md 작성법 예시](https://myangbodanny.github.io/claude-code-korean-starter-free/claude-md-writing-examples/)와 [커스텀 슬래시 커맨드 만들기](https://myangbodanny.github.io/claude-code-korean-starter-free/claude-code-custom-slash-command/)를 보세요.
 
 ## 들어 있는 것
 

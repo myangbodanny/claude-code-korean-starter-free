@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FDF8F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2B1D14" media="(prefers-color-scheme: dark)">
+<title>CLAUDE.md 작성법: 복사해서 쓰는 한국어 예시 3개 | 코드한잔</title>
+<meta name="description" content="Claude Code의 CLAUDE.md를 어디에 두고 무엇을 써야 지켜지는지, 개인용·프로젝트용·폴더별 규칙 예시 3개를 한국어로 정리했어요. 200줄 원칙, @불러오기, 안 지켜질 때 점검표 포함.">
+<link rel="canonical" href="https://myangbodanny.github.io/claude-code-korean-starter-free/claude-md-writing-examples/">
+<meta name="author" content="코드한잔">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="코드한잔 · Claude Code 한국어 가이드">
+<meta property="og:title" content="CLAUDE.md 작성법: 복사해서 쓰는 한국어 예시 3개">
+<meta property="og:description" content="어디에 두고, 무엇을 쓰고, 왜 안 지켜지는지. 개인용·프로젝트용·폴더별 규칙 예시를 그대로 복사해 쓰세요.">
+<meta property="og:url" content="https://myangbodanny.github.io/claude-code-korean-starter-free/claude-md-writing-examples/">
+<meta property="og:image" content="https://myangbodanny.github.io/claude-code-korean-starter-free/assets/og-claude-md.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-29">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/guide.css">
+<script>(function(){try{var t=localStorage.getItem('ch-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"TechArticle","headline":"CLAUDE.md 작성법: 복사해서 쓰는 한국어 예시 3개","description":"Claude Code의 CLAUDE.md를 어디에 두고 무엇을 써야 지켜지는지, 개인용·프로젝트용·폴더별 규칙 예시 3개.","inLanguage":"ko-KR","datePublished":"2026-12-29","dateModified":"2026-12-29","image":"https://myangbodanny.github.io/claude-code-korean-starter-free/assets/og-claude-md.png","mainEntityOfPage":"https://myangbodanny.github.io/claude-code-korean-starter-free/claude-md-writing-examples/","author":{"@type":"Organization","name":"코드한잔","url":"https://github.com/myangbodanny"},"publisher":{"@type":"Organization","name":"코드한잔","logo":{"@type":"ImageObject","url":"https://myangbodanny.github.io/claude-code-korean-starter-free/assets/logo.png"}}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Claude Code 한국어 가이드","item":"https://myangbodanny.github.io/claude-code-korean-starter-free/"},
+{"@type":"ListItem","position":2,"name":"CLAUDE.md 작성법","item":"https://myangbodanny.github.io/claude-code-korean-starter-free/claude-md-writing-examples/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"CLAUDE.md는 한국어로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 규칙 문장은 한국어로 써도 잘 지켜져요. 다만 명령어, 파일 경로, 에러 메시지는 원문 그대로 두세요. Claude가 그 문자열을 그대로 실행하거나 검색하기 때문이에요."}},
+{"@type":"Question","name":"CLAUDE.md는 몇 줄이 적당한가요?","acceptedAnswer":{"@type":"Answer","text":"공식 문서는 파일 하나를 200줄 아래로 유지하라고 권해요. 길수록 규칙이 덜 지켜지니, 긴 문서는 @경로로 불러오거나 .claude/rules/로 나누세요."}},
+{"@type":"Question","name":"CLAUDE.md와 CLAUDE.local.md는 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"CLAUDE.md는 git에 커밋해 팀과 공유하는 프로젝트 규칙이고, CLAUDE.local.md는 나만 쓰는 규칙이에요. CLAUDE.local.md는 .gitignore에 넣고, 같은 폴더의 CLAUDE.md 뒤에 이어서 읽혀요."}},
+{"@type":"Question","name":"CLAUDE.md에 적었는데 Claude가 안 지켜요. 왜 그런가요?","acceptedAnswer":{"@type":"Answer","text":"대부분 너무 길거나 막연해서예요. /memory로 파일이 실제로 읽혔는지 확인하고, '깔끔하게'처럼 확인할 수 없는 말을 '실패하면 출력과 함께 알린다'처럼 확인할 수 있는 문장으로 바꾸세요. 반드시 막아야 하는 동작은 settings.json의 permissions.deny로 막으세요."}},
+{"@type":"Question","name":"이미 AGENTS.md가 있으면 CLAUDE.md를 또 만들어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"Claude Code는 CLAUDE.md를 읽어요. 내용을 두 번 쓰지 말고 CLAUDE.md에 @AGENTS.md 한 줄을 넣어 불러온 뒤, Claude Code에만 필요한 규칙을 아래에 덧붙이세요."}},
+{"@type":"Question","name":"/init으로 만든 CLAUDE.md를 그대로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"초안으로는 좋아요. 다만 코드에서 읽어 낸 설명이 많아 길어지기 쉬우니, '이 줄을 빼면 Claude가 실수할까?'를 기준으로 지우고 팀만 아는 규칙을 더하세요."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../" aria-label="코드한잔 가이드 홈"><span class="brand-mark" aria-hidden="true"></span><span>코드한잔</span></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../">가이드</a>
+      <a href="https://github.com/myangbodanny/claude-code-korean-starter-free">무료 샘플</a>
+      <button class="theme-btn" type="button" id="theme-btn" aria-pressed="false" aria-label="다크 모드로 전환"><span class="i-moon" aria-hidden="true">☾</span><span class="i-sun" aria-hidden="true">☀</span></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<article class="wrap narrow post" aria-labelledby="post-title">
+  <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="../">Claude Code 한국어 가이드</a></li><li aria-current="page">CLAUDE.md 작성법</li></ol></nav>
+  <header class="post-head">
+    <ul class="tags" aria-label="태그"><li>CLAUDE.md</li><li>claude-code</li><li>예시</li></ul>
+    <h1 id="post-title">CLAUDE.md 작성법: 복사해서 쓰는 한국어 예시&nbsp;3개</h1>
+    <p class="lead">CLAUDE.md는 짧고, 확인할 수 있는 문장만 남겨야 지켜져요. 어디에 두는지부터 개인용·프로젝트용·폴더별 규칙 예시까지 그대로 복사해 쓰세요.</p>
+    <p class="post-meta"><time datetime="2026-12-29">2026.12.29</time> · 7분 읽기 · 코드한잔 · <span class="nw">2026년 12월 공식 문서 기준</span></p>
+  </header>
+  <div class="prose">
+    <section class="tldr" aria-label="한눈에 보기">
+      <p class="kicker">한눈에 보기</p>
+      <ul>
+        <li>내 취향은 <code>~/.claude/CLAUDE.md</code>, 팀 규칙은 프로젝트의 <code>CLAUDE.md</code>에 둬요. 둘 다 함께 읽혀요.</li>
+        <li>파일 하나는 <strong>200줄 아래</strong>. 긴 문서는 <code>@경로</code>로 불러와요.</li>
+        <li>"깔끔하게"보다 "실패하면 출력과 함께 알린다"처럼 <strong>확인할 수 있는 문장</strong>이 지켜져요.</li>
+      </ul>
+    </section>
+
+    <nav class="toc" aria-label="목차"><p>목차</p><ol>
+      <li><a href="#where">CLAUDE.md는 어디에 두나</a></li>
+      <li><a href="#start">5분 따라 하기</a></li>
+      <li><a href="#ex1">예시 1. 개인용</a></li>
+      <li><a href="#ex2">예시 2. 프로젝트용</a></li>
+      <li><a href="#ex3">예시 3. 폴더별 규칙</a></li>
+      <li><a href="#rules">지켜지게 쓰는 법</a></li>
+      <li><a href="#check">안 지켜질 때 점검표</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+    </ol></nav>
+
+    <h2 id="where">CLAUDE.md는 어디에 두나</h2>
+    <p>CLAUDE.md는 Claude Code가 <strong>세션을 시작할 때마다 읽는 규칙 파일</strong>이에요. 여러 개가 있으면 덮어쓰지 않고 모두 이어 붙여 읽어요.</p>
+    <table class="tbl">
+      <thead><tr><th scope="col">위치</th><th scope="col">적용 범위</th><th scope="col">git</th></tr></thead>
+      <tbody>
+        <tr><td><code>~/.claude/CLAUDE.md</code></td><td data-l="적용 범위">내 모든 프로젝트 (개인 취향)</td><td data-l="git">—</td></tr>
+        <tr><td><code>./CLAUDE.md</code> 또는 <code>./.claude/CLAUDE.md</code></td><td data-l="적용 범위">이 프로젝트, 팀과 공유</td><td data-l="git">커밋</td></tr>
+        <tr><td><code>./CLAUDE.local.md</code></td><td data-l="적용 범위">이 프로젝트, 나만</td><td data-l="git"><code>.gitignore</code></td></tr>
+        <tr><td><code>./.claude/rules/*.md</code></td><td data-l="적용 범위">특정 파일을 다룰 때만 (<code>paths</code>)</td><td data-l="git">커밋</td></tr>
+      </tbody>
+    </table>
+    <p>하위 폴더에 둔 CLAUDE.md는 Claude가 그 폴더의 파일을 처음 읽거나 고칠 때 불려 와요. 지금 어떤 파일이 읽혔는지는 <code>/memory</code>로 확인해요.<sup><a href="#src1">1</a></sup></p>
+
+    <h2 id="start">5분 따라 하기</h2>
+    <ol class="steps">
+      <li><h3>초안 만들기</h3><p>프로젝트 폴더에서 <code>claude</code>를 켜고 <code>/init</code>을 입력해요. 코드를 읽고 CLAUDE.md 초안을 만들어 줘요. 이미 파일이 있으면 덮어쓰지 않고 고칠 점을 제안해요.</p></li>
+      <li><h3>절반 지우기</h3><p>줄마다 <strong>"이걸 빼면 Claude가 실수할까?"</strong>를 물어요. 코드만 봐도 알 수 있는 설명(폴더 구조 나열 등)은 지워요.</p></li>
+      <li><h3>팀만 아는 규칙 더하기</h3><p>실행 명령, 하지 말 것, 커밋 규칙처럼 코드에 드러나지 않는 것만 아래 예시 2처럼 적어요.</p></li>
+      <li><h3>읽혔는지 확인</h3><p><code>/memory</code>로 파일이 목록에 있는지 보고, "이 프로젝트 테스트 명령이 뭐야?"처럼 물어 답이 맞는지 확인해요.</p></li>
+    </ol>
+
+    <h2 id="ex1">예시 1. 개인용 <code>~/.claude/CLAUDE.md</code></h2>
+    <p>모든 프로젝트에 적용할 "내 취향"이에요. 대화 방식과 작업 습관만 짧게 둬요.</p>
+    <figure class="code"><figcaption><span>~/.claude/CLAUDE.md</span><span>25줄</span></figcaption>
+<pre><code><span class="k"># 개인 공통 규칙</span>
+
+<span class="k">## 대화 방식</span>
+- 한국어로 답한다. 코드·명령어·에러 메시지는 원문 그대로.
+- 결론 먼저, 이유는 그다음에. 문장은 짧게.
+- 추측이면 "추정"이라고 표시한다.
+- 선택지가 여러 개면 하나를 추천하고 이유를 한 줄로.
+
+<span class="k">## 작업 습관</span>
+- 파일을 지우거나 덮어쓰기 전에 내용을 먼저 확인한다.
+- 커밋·푸시·배포처럼 밖으로 나가는 작업은 실행 전에 물어본다.
+- 테스트나 명령이 실패하면 숨기지 말고 출력과 함께 알린다.
+- 작업이 끝나면 "무엇을 했고, 무엇이 남았는지" 3줄로 요약한다.
+
+<span class="k">## 내 환경</span>
+- OS: macOS 15 · 셸: zsh · 에디터: VS Code
+- 패키지 매니저: pnpm
+- 시간대: Asia/Seoul (날짜는 YYYY-MM-DD)</code></pre></figure>
+    <p>이 파일은 <a href="https://github.com/myangbodanny/claude-code-korean-starter-free/blob/main/templates/CLAUDE.md">무료 샘플 저장소의 <code>templates/CLAUDE.md</code></a>에 사용법 주석과 함께 들어 있어요.</p>
+
+    <h2 id="ex2">예시 2. 프로젝트용 <code>CLAUDE.md</code></h2>
+    <p>팀이 함께 쓰는 규칙이에요. <strong>실행할 명령, 하지 말 것, 완료 기준</strong> 세 가지면 충분해요.</p>
+    <figure class="code"><figcaption><span>my-app/CLAUDE.md</span><span>git에 커밋</span></figcaption>
+<pre><code><span class="k"># my-app</span>
+주문 관리 웹 앱. Next.js(App Router) + TypeScript + PostgreSQL.
+
+<span class="k">## 명령</span>
+- 개발 서버: `pnpm dev`
+- 테스트(파일 하나): `pnpm test -- &lt;파일&gt;`
+- 타입 검사: `pnpm typecheck`
+
+<span class="k">## 규칙</span>
+- `any` 금지. API 응답은 zod로 검증한다.
+- DB 변경은 `prisma/migrations/`에 마이그레이션으로만.
+- API 규칙: @docs/api-guidelines.md
+
+<span class="k">## 하지 말 것</span>
+- `.env*` 파일 읽기·수정
+- `main` 브랜치에 직접 커밋·푸시
+- 생성 파일(`.next/`, `*.generated.ts`) 수정
+
+<span class="k">## 완료 기준</span>
+- 고친 파일의 테스트와 `pnpm typecheck`가 통과해야 끝.</code></pre></figure>
+    <p><code>@docs/api-guidelines.md</code>처럼 <code>@경로</code>를 쓰면 긴 문서를 붙여 넣지 않고 불러와요. 불러온 파일이 또 다른 파일을 불러오는 것은 최대 4단계까지예요.<sup><a href="#src1">1</a></sup></p>
+    <blockquote><p><strong>정말 막아야 하는 건 설정으로.</strong> CLAUDE.md는 "부탁"이에요. <code>.env</code> 읽기나 <code>git push</code>는 <code>.claude/settings.json</code>의 <code>permissions.deny</code>에도 넣으세요.</p></blockquote>
+    <figure class="code"><figcaption><span>.claude/settings.json</span><span>deny가 allow보다 우선</span></figcaption>
+<pre><code>{
+  <span class="s">"permissions"</span>: {
+    <span class="s">"deny"</span>: [<span class="s">"Read(./.env)"</span>, <span class="s">"Read(./.env.*)"</span>, <span class="s">"Bash(git push *)"</span>]
+  }
+}</code></pre></figure>
+
+    <h2 id="ex3">예시 3. 폴더별 규칙 <code>.claude/rules/</code></h2>
+    <p>API 코드에만 필요한 규칙을 CLAUDE.md에 넣으면 프런트 작업 때도 매번 읽혀요. <code>.claude/rules/</code>로 빼고 <code>paths</code>를 달면 해당 파일을 다룰 때만 읽혀요.</p>
+    <figure class="code"><figcaption><span>.claude/rules/api.md</span><span>paths가 맞을 때만</span></figcaption>
+<pre><code>---
+paths:
+  - <span class="s">"src/api/**/*.ts"</span>
+---
+- 모든 핸들러는 입력을 zod로 검증한 뒤 처리한다.
+- 에러는 `{ code, message }` 형식으로 돌려준다.
+- 새 엔드포인트는 `tests/api/`에 테스트를 함께 추가한다.</code></pre></figure>
+    <p><code>paths</code>가 없는 규칙 파일은 시작할 때 바로 읽혀요. 규칙 파일에서 Claude Code가 읽는 앞부분 항목은 <code>paths</code> 하나뿐이에요.<sup><a href="#src1">1</a></sup></p>
+
+    <h2 id="rules">지켜지게 쓰는 법</h2>
+    <table class="tbl">
+      <thead><tr><th scope="col">막연함</th><th scope="col">확인할 수 있음</th></tr></thead>
+      <tbody>
+        <tr><td><span class="st no">✕ 막연</span> 깔끔한 코드를 쓸 것</td><td><span class="st ok">✓ 구체</span> <code>any</code> 금지. API 응답은 zod로 검증</td></tr>
+        <tr><td><span class="st no">✕ 막연</span> 테스트를 잘 할 것</td><td><span class="st ok">✓ 구체</span> 고친 뒤 <code>pnpm test -- &lt;파일&gt;</code> 실행</td></tr>
+        <tr><td><span class="st no">✕ 막연</span> 조심해서 작업할 것</td><td><span class="st ok">✓ 구체</span> 파일 5개 이상 바꿀 땐 계획 먼저 보여 주기</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>명령은 직접 돌려 본 것만.</strong> Claude는 적힌 명령을 그대로 실행해요. 오타 하나면 검증이 통째로 실패해요.</li>
+      <li><strong>설명용 주석은 HTML 주석으로.</strong> <code>&lt;!-- --&gt;</code> 블록 주석은 Claude에게 전달되기 전에 지워져서, 사람용 안내를 남겨도 자리를 차지하지 않아요.<sup><a href="#src1">1</a></sup></li>
+      <li><strong>비밀은 적지 않기.</strong> 키, 비밀번호, 실명·계좌 같은 개인정보는 어떤 CLAUDE.md에도 쓰지 마세요.</li>
+    </ul>
+
+    <h2 id="check">안 지켜질 때 점검표</h2>
+    <ol>
+      <li><code>/memory</code>에 그 파일이 보이나요? 안 보이면 위치나 파일 이름(<code>CLAUDE.md</code>, 대문자)이 틀린 거예요.</li>
+      <li>200줄을 넘나요? 넘으면 <code>@</code>불러오기나 <code>.claude/rules/</code>로 나눠요.</li>
+      <li>서로 부딪히는 규칙이 있나요? 개인용과 프로젝트용이 반대 말을 하면 결과가 흔들려요.</li>
+      <li>꼭 지켜야 하나요? 그렇다면 문장 대신 <code>permissions.deny</code>나 훅(hook)으로 막아요.</li>
+    </ol>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>CLAUDE.md는 한국어로 써도 되나요?</summary><div class="a"><p>네. 규칙 문장은 한국어로 써도 잘 지켜져요. 다만 명령어, 파일 경로, 에러 메시지는 원문 그대로 두세요. Claude가 그 문자열을 그대로 실행하거나 검색하기 때문이에요.</p></div></details>
+      <details><summary>CLAUDE.md는 몇 줄이 적당한가요?</summary><div class="a"><p>공식 문서는 파일 하나를 200줄 아래로 유지하라고 권해요. 길수록 규칙이 덜 지켜지니, 긴 문서는 <code>@경로</code>로 불러오거나 <code>.claude/rules/</code>로 나누세요.</p></div></details>
+      <details><summary>CLAUDE.md와 CLAUDE.local.md는 무엇이 다른가요?</summary><div class="a"><p><code>CLAUDE.md</code>는 git에 커밋해 팀과 공유하는 프로젝트 규칙이고, <code>CLAUDE.local.md</code>는 나만 쓰는 규칙이에요. <code>CLAUDE.local.md</code>는 <code>.gitignore</code>에 넣고, 같은 폴더의 CLAUDE.md 뒤에 이어서 읽혀요.</p></div></details>
+      <details><summary>CLAUDE.md에 적었는데 Claude가 안 지켜요. 왜 그런가요?</summary><div class="a"><p>대부분 너무 길거나 막연해서예요. <code>/memory</code>로 파일이 실제로 읽혔는지 확인하고, "깔끔하게"처럼 확인할 수 없는 말을 "실패하면 출력과 함께 알린다"처럼 바꾸세요. 반드시 막아야 하는 동작은 <code>permissions.deny</code>로 막으세요.</p></div></details>
+      <details><summary>이미 AGENTS.md가 있으면 CLAUDE.md를 또 만들어야 하나요?</summary><div class="a"><p>Claude Code는 CLAUDE.md를 읽어요. 내용을 두 번 쓰지 말고 CLAUDE.md에 <code>@AGENTS.md</code> 한 줄을 넣어 불러온 뒤, Claude Code에만 필요한 규칙을 아래에 덧붙이세요.</p></div></details>
+      <details><summary>/init으로 만든 CLAUDE.md를 그대로 써도 되나요?</summary><div class="a"><p>초안으로는 좋아요. 다만 코드에서 읽어 낸 설명이 많아 길어지기 쉬우니, "이 줄을 빼면 Claude가 실수할까?"를 기준으로 지우고 팀만 아는 규칙을 더하세요.</p></div></details>
+    </div>
+  </div>
+
+  <section class="ladder" aria-label="다음 단계">
+    <div class="rung">
+      <p class="kicker">무료 · 지금 바로</p>
+      <h2>예시 1을 파일로 받기</h2>
+      <p>개인용 CLAUDE.md 1개와 한국어 스킬 3개(<code>/commit-lite</code>, <code>/review-lite</code>, <code>/explain-ko</code>). MIT 라이선스.</p>
+      <div class="actions"><a class="btn ghost" href="https://github.com/myangbodanny/claude-code-korean-starter-free">무료 샘플 저장소</a></div>
+    </div>
+    <div class="rung paid">
+      <p class="kicker">전체 킷 · 코드한잔</p>
+      <h2>프로젝트용 템플릿까지 한 번에</h2>
+      <ul><li>CLAUDE.md 3종 (개인, Next.js, FastAPI)</li><li>한국어 스킬 4종 (커밋, 리뷰, PR, 리포트)</li><li><code>permissions.deny</code> 설정 예시</li></ul>
+      <p class="price-tag">$22 <small>· 1년 업데이트</small></p>
+      <div class="actions"><a class="btn primary" href="https://codehanjan.gumroad.com/l/claude-code-korean-starter-kit?ref=pages-claude-md" rel="noopener">Gumroad에서 보기</a></div>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="src-title">
+    <h2 id="src-title" style="font-size:var(--fs-lg);margin-top:0">출처</h2>
+    <ol class="small">
+      <li id="src1"><a href="https://code.claude.com/docs/en/memory">Claude Code 공식 문서 — Manage Claude's memory</a> (2026-12-29 확인)</li>
+    </ol>
+    <p class="updated">명령 이름과 동작은 버전에 따라 바뀔 수 있어요. 다르게 보이면 공식 문서를 우선하세요.</p>
+  </section>
+
+  <nav class="pager" aria-label="다른 가이드">
+    <a class="prev" href="../"><span>가이드 목록</span>Claude Code 한국어 가이드</a>
+    <a class="next" href="../claude-code-custom-slash-command/"><span>다음 글</span>커스텀 슬래시 커맨드 만들기</a>
+  </nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div class="brand small"><span class="brand-mark" aria-hidden="true"></span><span>코드한잔</span></div>
+    <p>커피 한 잔 시간에 끝내는 개발 환경 세팅 <span class="nw">· <a href="https://github.com/myangbodanny">@myangbodanny</a></span></p>
+    <p class="fine">Anthropic과 관련 없는 개인 작업물이에요. Claude, Claude Code는 Anthropic의 상표입니다.</p>
+  </div>
+</footer>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

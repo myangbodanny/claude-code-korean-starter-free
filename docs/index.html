@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FDF8F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2B1D14" media="(prefers-color-scheme: dark)">
+<title>Claude Code 한국어 가이드: CLAUDE.md·슬래시 커맨드 예제 | 코드한잔</title>
+<meta name="description" content="Claude Code를 한국어로 바로 쓰는 실전 가이드. CLAUDE.md 작성법 예시, 커스텀 슬래시 커맨드 만들기, 무료 스타터 샘플(CLAUDE.md 1개 + 한국어 스킬 3개).">
+<link rel="canonical" href="https://myangbodanny.github.io/claude-code-korean-starter-free/">
+<meta name="author" content="코드한잔">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="코드한잔 · Claude Code 한국어 가이드">
+<meta property="og:title" content="Claude Code 한국어 가이드 — 코드한잔">
+<meta property="og:description" content="CLAUDE.md 작성법 예시, 커스텀 슬래시 커맨드 만들기, 무료 한국어 스타터 샘플.">
+<meta property="og:url" content="https://myangbodanny.github.io/claude-code-korean-starter-free/">
+<meta property="og:image" content="https://myangbodanny.github.io/claude-code-korean-starter-free/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/guide.css">
+<script>(function(){try{var t=localStorage.getItem('ch-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"코드한잔 · Claude Code 한국어 가이드","url":"https://myangbodanny.github.io/claude-code-korean-starter-free/","inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"코드한잔","url":"https://github.com/myangbodanny"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Claude Code 한국어 가이드","item":"https://myangbodanny.github.io/claude-code-korean-starter-free/"}]},
+{"@type":"ItemList","itemListElement":[
+{"@type":"ListItem","position":1,"url":"https://myangbodanny.github.io/claude-code-korean-starter-free/claude-md-writing-examples/","name":"CLAUDE.md 작성법: 복사해서 쓰는 한국어 예시 3개"},
+{"@type":"ListItem","position":2,"url":"https://myangbodanny.github.io/claude-code-korean-starter-free/claude-code-custom-slash-command/","name":"Claude Code 커스텀 슬래시 커맨드 만들기: 5분 한국어 예제"}]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="./" aria-label="코드한잔 가이드 홈"><span class="brand-mark" aria-hidden="true"></span><span>코드한잔</span></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="./" aria-current="page">가이드</a>
+      <a href="https://github.com/myangbodanny/claude-code-korean-starter-free">무료 샘플</a>
+      <button class="theme-btn" type="button" id="theme-btn" aria-pressed="false" aria-label="다크 모드로 전환"><span class="i-moon" aria-hidden="true">☾</span><span class="i-sun" aria-hidden="true">☀</span></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+  <section class="hub-hero" aria-labelledby="hub-title">
+    <p class="kicker">Claude Code 한국어 가이드</p>
+    <h1 id="hub-title">설치는 끝났는데<br><em>뭘 써야 할지</em> 막혔다면</h1>
+    <p>CLAUDE.md와 슬래시 커맨드, 두 파일만 잡으면 Claude Code가 내 방식대로 움직여요. 따라 하면 되는 한국어 예제로 정리했어요.</p>
+<div class="term" role="img" aria-label="터미널 예시: /commit-lite 실행 결과"><span class="c"># 무료 샘플 설치</span>
+<span class="k">$</span> cp -R skills/* ~/.claude/skills/
+<span class="k">❯</span> /commit-lite
+<span class="ok">✓</span> fix: 토큰 만료 시 재로그인</div>
+  </section>
+
+  <div class="sec-head"><h2>가이드</h2><span class="muted small">2편 · 공식 문서 2026년 12월 기준</span></div>
+  <ul class="guides">
+    <li><a class="guide" href="claude-md-writing-examples/">
+      <p class="kicker">CLAUDE.md</p>
+      <b>CLAUDE.md 작성법: 복사해서 쓰는 한국어 예시 3개</b>
+      <span class="d">어디에 두는지, 무엇을 써야 지켜지는지. 개인용, 프로젝트용, 폴더별 규칙 예시와 안 지켜질 때 점검표.</span>
+      <span class="m">7분 읽기 · FAQ 6개</span>
+    </a></li>
+    <li><a class="guide" href="claude-code-custom-slash-command/">
+      <p class="kicker">슬래시 커맨드</p>
+      <b>Claude Code 커스텀 슬래시 커맨드 만들기: 5분 한국어 예제</b>
+      <span class="d">파일 하나로 /명령 만들기. 인자 받기, git diff 미리 넣기, 한국어 커밋 명령까지.</span>
+      <span class="m">8분 읽기 · FAQ 6개</span>
+    </a></li>
+  </ul>
+
+  <section class="ladder" aria-label="스타터">
+    <div class="rung">
+      <p class="kicker">무료 샘플 · MIT</p>
+      <h2>CLAUDE.md 1개 + 한국어 스킬 3개</h2>
+      <p><span class="nw"><code>/commit-lite</code> 커밋</span> <span class="nw">· <code>/review-lite</code> 리뷰</span> <span class="nw">· <code>/explain-ko</code> 코드 설명</span>. 10분 셋업 가이드 포함.</p>
+      <div class="actions"><a class="btn ghost" href="https://github.com/myangbodanny/claude-code-korean-starter-free">GitHub에서 받기</a><a class="btn ghost" href="https://github.com/myangbodanny/claude-code-korean-starter-free/blob/main/docs/FIRST-10-MINUTES.md">10분 셋업 가이드</a></div>
+    </div>
+    <div class="rung paid">
+      <p class="kicker">전체 킷 · 코드한잔</p>
+      <h2>Claude Code 한국어 스타터 킷</h2>
+      <ul><li>CLAUDE.md 3종 (개인, Next.js, FastAPI)</li><li>한국어 스킬 4종 (커밋, 리뷰, PR, 리포트)</li><li>권한 설정 예시 · 실전 팁 10개</li></ul>
+      <p class="price-tag">$22 <small>· 1년 업데이트</small></p>
+      <div class="actions"><a class="btn primary" href="https://codehanjan.gumroad.com/l/claude-code-korean-starter-kit?ref=pages-home" rel="noopener">Gumroad에서 보기</a></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div class="brand small"><span class="brand-mark" aria-hidden="true"></span><span>코드한잔</span></div>
+    <p>커피 한 잔 시간에 끝내는 개발 환경 세팅 <span class="nw">· <a href="https://github.com/myangbodanny">@myangbodanny</a></span></p>
+    <p class="fine">Anthropic과 관련 없는 개인 작업물이에요. Claude, Claude Code는 Anthropic의 상표입니다.</p>
+  </div>
+</footer>
+<script src="assets/theme.js"></script>
+</body>
+</html>

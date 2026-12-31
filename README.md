@@ -59,7 +59,7 @@ CLAUDE.md를 직접 고치거나 나만의 명령을 만들고 싶다면 [CLAUDE
 2. **되돌리기 어려운 스킬은 `disable-model-invocation: true`.** `/commit-lite`는 내가 부를 때만 돌아요. Claude가 알아서 커밋하지 않아요.
 3. **컨텍스트는 `` !`명령` ``으로 미리 넣기.** 스킬이 시작될 때 `git diff --cached` 결과가 이미 들어 있어 조회 왕복이 줄어요. 실패해도 멈추지 않게 `|| true`를 붙였어요.
 
-전체 버전(유료, $22)이 궁금하다면: [Claude Code 한국어 스타터 킷](https://codehanjan.gumroad.com/l/claude-code-korean-starter-kit)
+전체 버전(유료, $22)이 궁금하다면: [Claude Code 한국어 스타터 킷](https://codehanjan.gumroad.com/l/claude-code-korean-starter-kit?ref=gn-sample)
 
 ---
 
